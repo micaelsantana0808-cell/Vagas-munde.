@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Administrador autorizado da Central de Controle do Proprietário.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Worker": {
+      "title": "Worker",
+      "description": "Perfil privado de trabalhador cadastrado.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 4 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "desiredRole": { "type": "string", "maxLength": 140 },
+        "experienceLevel": { "type": "string", "enum": ["sem-experiencia", "iniciante", "experiente"] },
+        "status": { "type": "string", "enum": ["active", "blocked"] },
+        "blockReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name", "email", "city", "status", "createdAt"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "Empresa cadastrada na plataforma.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "cnpj": { "type": "string", "maxLength": 30 },
+        "sector": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 4 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["active", "blocked"] },
+        "blockReason": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name", "city", "whatsapp", "email", "status", "createdAt"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Vaga de emprego publicada na plataforma.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "companyId": { "type": "string", "maxLength": 128 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "city": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 4 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "salary": { "type": "string", "maxLength": 80 },
+        "contractType": { "type": "string", "maxLength": 40 },
+        "workModel": { "type": "string", "maxLength": 40 },
+        "schedule": { "type": "string", "maxLength": 120 },
+        "noExperience": { "type": "boolean" },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "requirements": { "type": "array" },
+        "benefits": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "closed", "paused"] },
+        "isDemo": { "type": "boolean" },
+        "lastConfirmedAt": { "type": "string", "maxLength": 40 },
+        "rejectionReason": { "type": "string", "maxLength": 300 },
+        "sponsored": { "type": "boolean" },
+        "sponsorTier": { "type": "string", "maxLength": 40 },
+        "sponsorExpiresAt": { "type": "string", "maxLength": 40 },
+        "sponsorAmountCents": { "type": "number" },
+        "whatsappClicks": { "type": "number" },
+        "views": { "type": "number" },
+        "publishedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "companyId", "companyName", "title", "category", "city", "neighborhood", "status", "publishedAt"]
+    },
+    "JobReport": {
+      "title": "JobReport",
+      "description": "Denúncia de vaga falsa ou suspeita.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "jobId": { "type": "string", "maxLength": 128 },
+        "jobTitle": { "type": "string", "maxLength": 140 },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "reason": { "type": "string", "maxLength": 140 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "reporterContact": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "jobId", "jobTitle", "reason", "status", "createdAt"]
+    },
+    "AdSlot": {
+      "title": "AdSlot",
+      "description": "Configuração de espaço de publicidade e métricas reais (Google AdMob / AdSense).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "placement": { "type": "string", "enum": ["home_top", "home_feed", "job_detail", "categories"] },
+        "format": { "type": "string", "enum": ["banner", "native", "interstitial", "inline"] },
+        "adUnitId": { "type": "string", "maxLength": 140 },
+        "enabled": { "type": "boolean" },
+        "impressions": { "type": "number" },
+        "clicks": { "type": "number" },
+        "revenueCents": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name", "placement", "enabled", "impressions", "clicks", "revenueCents"]
+    },
+    "RevenueEntry": {
+      "title": "RevenueEntry",
+      "description": "Lançamento real de receita (AdMob ou vaga patrocinada) registrado pelo proprietário.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "source": { "type": "string", "enum": ["admob", "sponsored_job", "direct_banner"] },
+        "description": { "type": "string", "maxLength": 240 },
+        "impressions": { "type": "number" },
+        "clicks": { "type": "number" },
+        "amountCents": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "date", "source", "amountCents", "createdAt"]
+    },
+    "DailyMetric": {
+      "title": "DailyMetric",
+      "description": "Métricas diárias reais para os gráficos de crescimento.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "maxLength": 20 },
+        "visits": { "type": "number" },
+        "whatsappClicks": { "type": "number" },
+        "applications": { "type": "number" },
+        "adImpressions": { "type": "number" },
+        "adClicks": { "type": "number" },
+        "revenueCents": { "type": "number" }
+      },
+      "required": ["date", "visits", "whatsappClicks"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Registro imutável das ações administrativas.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "adminUid": { "type": "string", "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 100 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "adminUid", "adminEmail", "action", "summary", "createdAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Configurações globais da plataforma e Google AdMob.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "maxLength": 80 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "maintenanceMode": { "type": "boolean" },
+        "requireJobApproval": { "type": "boolean" },
+        "allowNewWorkers": { "type": "boolean" },
+        "allowNewCompanies": { "type": "boolean" },
+        "admobEnabled": { "type": "boolean" },
+        "admobAppId": { "type": "string", "maxLength": 140 },
+        "admobBannerId": { "type": "string", "maxLength": 140 },
+        "admobInterstitialId": { "type": "string", "maxLength": 140 },
+        "sponsoredDailyPriceCents": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["appName", "maintenanceMode", "requireJobApproval", "admobEnabled"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Administradores autorizados." },
+    "/workers/{workerId}": { "schema": { "$ref": "#/entities/Worker" }, "description": "Trabalhadores cadastrados (PII restrita)." },
+    "/empresas/{empresaId}": { "schema": { "$ref": "#/entities/Company" }, "description": "Coleção única de empresas cadastradas (privacidade isolada por proprietário ou admin)." },
+    "/jobs/{jobId}": { "schema": { "$ref": "#/entities/Job" }, "description": "Vagas de emprego e patrocinadas." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/JobReport" }, "description": "Denúncias de vagas falsas." },
+    "/ad_slots/{slotId}": { "schema": { "$ref": "#/entities/AdSlot" }, "description": "Espaços de publicidade e métricas AdMob." },
+    "/revenue_entries/{entryId}": { "schema": { "$ref": "#/entities/RevenueEntry" }, "description": "Receitas reais registradas pelo proprietário." },
+    "/daily_metrics/{dateKey}": { "schema": { "$ref": "#/entities/DailyMetric" }, "description": "Indicadores diários reais para gráficos." },
+    "/admin_logs/{logId}": { "schema": { "$ref": "#/entities/AdminLog" }, "description": "Histórico imutável de ações administrativas." },
+    "/app_settings/{settingId}": { "schema": { "$ref": "#/entities/AppSettings" }, "description": "Configurações globais do aplicativo." }
+  }
+}

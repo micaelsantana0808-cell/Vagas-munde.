@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-forest-950: #062118;
+  --color-forest-900: #0b3d2e;
+  --color-forest-800: #11513d;
+  --color-forest-700: #17664e;
+  --color-leaf-600: #16a34a;
+  --color-leaf-500: #22c55e;
+  --color-leaf-400: #4ade80;
+  --color-mint-100: #dcfce7;
+  --color-mint-50: #ecfdf3;
+  --color-canvas: #f3f7f4;
+  --color-ink: #0a291f;
+  --color-ink-muted: #415a50;
+  --color-ink-subtle: #647c72;
+  --color-line: #dce7e1;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+    overflow-x: clip;
+    background-color: #f3f7f4;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+}
+
+/* Android Safe Area utilities */
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pb-safe-lg {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.px-safe {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Native-like soft elevation shadows */
+.shadow-app-card {
+  box-shadow: 0 4px 20px -6px rgba(11, 61, 46, 0.09), 0 1px 3px rgba(11, 61, 46, 0.04);
+}
+
+.shadow-app-card-hover {
+  box-shadow: 0 10px 28px -8px rgba(11, 61, 46, 0.14), 0 2px 6px rgba(11, 61, 46, 0.06);
+}
+
+.shadow-app-nav {
+  box-shadow: 0 -6px 24px -6px rgba(11, 61, 46, 0.09);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth screen transition animation (compositor-only) */
+@keyframes appScreenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.app-screen-enter {
+  animation: appScreenEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Splash animations */
+@keyframes splashLogoPop {
+  from {
+    opacity: 0;
+    transform: scale(0.86) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes splashBarFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.splash-logo-pop {
+  animation: splashLogoPop 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.splash-bar-fill {
+  transform-origin: left center;
+  animation: splashBarFill 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle hidden scrollbar for horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "VAGAS MUNDE",
+  "description": "Plataforma brasileira de empregos para encontrar vagas por cidade, bairro, categoria e primeiro emprego com candidatura rápida pelo WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -51,12 +51,12 @@ jobs:
             npm install --legacy-peer-deps
           fi
 
+      - name: Instalar Capacitor 9 e plugin AdMob compatível
+        run: |
+          npm install --no-save --legacy-peer-deps @capacitor/core@9 @capacitor/android@9 @capacitor-community/admob@9.1.2 @capacitor/cli@9
+
       - name: Gerar build web (modo AdMob teste)
         run: npm run build
-
-      - name: Instalar Capacitor e plugin AdMob apenas no runner da nuvem
-        run: |
-          npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/android @capacitor-community/admob @capacitor/cli
 
       - name: Gerar projeto Android com Capacitor
         run: |

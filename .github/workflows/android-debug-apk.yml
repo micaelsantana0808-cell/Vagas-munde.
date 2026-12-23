@@ -25,6 +25,7 @@ jobs:
     env:
       # Mantém estritamente anúncios oficiais de TESTE do Google durante o desenvolvimento.
       VITE_ADMOB_TEST_MODE: 'true'
+      VITE_ADMOB_BANNER_ID: 'ca-app-pub-9789677943136274/1849062732'
       # Permite deixar vazio quando não houver backend externo separado.
       VITE_API_BASE_URL: ${{ inputs.api_base_url }}
 

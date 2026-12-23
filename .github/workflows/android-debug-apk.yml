@@ -56,8 +56,7 @@ jobs:
 
       - name: Instalar Capacitor e plugin AdMob apenas no runner da nuvem
         run: |
-          npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/android @capacitor-community/admob
-          npm install --no-save --legacy-peer-deps -D @capacitor/cli
+          npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/android @capacitor-community/admob @capacitor/cli
 
       - name: Gerar projeto Android com Capacitor
         run: |

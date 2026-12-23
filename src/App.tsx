@@ -23,6 +23,7 @@ import { AdminAuthGate } from './components/admin/AdminAuthGate';
 import { SplashScreen } from './components/SplashScreen';
 import { testFirestoreConnection } from './lib/firebase';
 import { useVerifiedAdmin } from './hooks/useVerifiedAdmin';
+import { startAdMobBanner } from './lib/admob';
 
 function checkIsAdminRoute(): boolean {
   const path = window.location.pathname.toLowerCase();
@@ -113,6 +114,7 @@ export default function App() {
 
   useEffect(() => {
     testFirestoreConnection();
+    void startAdMobBanner();
 
     const syncRoute = () => setIsAdminRoute(checkIsAdminRoute());
     window.addEventListener('popstate', syncRoute);

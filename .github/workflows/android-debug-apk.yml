@@ -3,6 +3,8 @@ name: Gerar APK Android de Teste (Nuvem)
 # Execução SOMENTE manual pelo navegador (aba Actions do GitHub > Run workflow).
 # Não publica na Google Play Store, não ativa anúncios reais e não usa IDs fictícios.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       api_base_url:

@@ -43,7 +43,7 @@ export async function verifyAdminOnServer(user: User): Promise<ServerVerifyResul
     const idToken = await user.getIdToken(true);
     // In Android builds the API is hosted outside the WebView. In web builds,
     // an empty VITE_API_BASE_URL keeps the same-origin /api route working.
-    const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\\/+$/, '');
+    const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
     const res = await fetch(`${apiBaseUrl}/api/admin/verify`, {
       method: 'GET',
       headers: {
